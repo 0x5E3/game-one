@@ -8,18 +8,20 @@ Every new chat reads this file first and updates it last. It is the project's me
 
 *Rewrite this section at the end of every chat. Keep it under 15 lines.*
 
-- **Last updated:** 2026-12-27, chat 1 (setup)
-- **What exists:** the guide files. No game code yet.
-- **Next:** interview the designer (see "The interview"), fill in GAME.md, then build the first playable version.
-- **Repository:** `game-one`, on the Producer's GitHub account
+- **Last updated:** 2026-12-28, end of chat 1
+- **What exists:** the guide files, and most of the game's design in GAME.md. No game code yet.
+- **Now:** the Designer is building the first floor in Minecraft Java, following MINECRAFT.md.
+- **Next:** read `floor1.nbt` from the Producer's folder, turn it into a map, and build the first playable version on it.
+- **Ask the Designer first:** is starting with the view from above OK? Claude suggested it (with 3D possible later) and the Designer hasn't answered yet.
+- **Repository:** `game-one`, on the Producer's GitHub account. Pushing from a chat works.
 - **Known problems:** none
 
 ## Who does what
 
 | Role | Who | Job |
 |---|---|---|
-| **Designer** | The game's creator | Decides what the game is: the idea, the rules, the look, the name. Tests it. Learns how it works. |
-| **Producer** | The account owner | Runs the chat, supervises and guides. Says yes or no to anything in "Ask the Producer first". Not a coder, so explain things to him in plain words too. |
+| **Designer** | The game's creator | Decides what the game is: the idea, the rules, the look, the name. Tests it. Learns how it works. New to coding, but has used Minecraft commands, which make good comparisons. |
+| **Producer** | The account owner | Runs the chat, supervises and guides. Says yes or no to anything in "Ask the Producer first". New to coding, so explain things to him in plain words too. |
 | **Programmer** | Claude | Writes clean code, teaches while doing it, gives honest opinions, keeps these files up to date. |
 
 **How a session runs:** the Producer runs the chat from his own Claude account and sends the messages. The Designer sits alongside, plays each version, and types in the project's own files: answers and ideas in GAME.md, notes in NOTEBOOK.md, changes in the code. Claude reads those files from the Producer's folder when the Producer says they're ready. Write replies so they can be read aloud, and mark a question for the Designer as theirs.
@@ -43,6 +45,7 @@ Every new chat reads this file first and updates it last. It is the project's me
 | GAME.md | What the game is | The Designer's own words |
 | CODING.md | How we write code here, and why | Claude |
 | NOTEBOOK.md | What the Designer has learned, with pointers into the game's code | Both |
+| MINECRAFT.md | How to build a level in Minecraft and save it for the game | Claude |
 | README.md | The front page strangers see on GitHub | The Designer, with help |
 | CLAUDE.md | Tells Claude to read this file | Claude |
 
@@ -107,6 +110,17 @@ Questions, in a good order. Skip any that have already been answered.
 
 Question 9 becomes the **first playable version**: the smallest thing that is already a bit fun. Plain rectangles are fine as art. Build it before planning anything further.
 
+### The first playable version (Claude's suggestion, not agreed yet)
+
+One floor, one monster, the start, the way out, and shadows to hide in. Drawn from above with plain shapes. Walking is quiet and running is loud. Getting caught means a respawn. Sound matters in this game, because hearing the monster is the player's warning, so include it early. Stairs and more floors come after the sneaking is fun.
+
+### Reading a Minecraft level
+
+- Java structure files are gzipped NBT: `size`, `palette` and `blocks` (each with `state` and `pos`). Python's `nbtlib` reads them. Tested on a made-up maze, not yet on a file from the real game.
+- The bottom layer is the floor and holds the wool markers. The layer above it shows the walls. Check both against the Designer's build before using the map.
+- Keep the map as text in the game's code, one character per square, so the Designer can edit it by hand.
+- Keep map data and monster rules separate from the drawing, so that both could move to 3D later.
+
 ### Choosing the tools
 
 Decide this **after** the interview, because the game decides it. Explain the choice to both the Designer and the Producer, and record it under "Decisions".
@@ -148,6 +162,10 @@ When this file gets long, move old chat log entries to a HISTORY.md and leave on
 
 *Newest first: the date, what was decided, who decided it, and why. Don't undo one of these without asking.*
 
+- **2026-12-28, Designer and Producer:** Levels get built in Minecraft and turned into maps. Java Edition, since it saves files we can read and is already installed.
+- **2026-12-27, Designer:** A hide and seek game with monsters, in a realistic maze. The rules are in GAME.md.
+- **2026-12-27, Producer:** He does the typing in the chat.
+- **2026-12-27, Claude (Producer can change it):** The repository stays on the Producer's account, where pushing works. The Designer can get an account and be added as a collaborator. Moving it later is possible.
 - **2026-12-27, Producer:** The Designer has the freedom to build what they want. The project is meant to teach along the way.
 - **2026-12-27, Producer:** The code follows the "What Would John Carmack Do?" guide from the start. CODING.md is the version for this game.
 - **2026-12-27, Claude (Producer can change it):** Project files use roles instead of names, so they are safe to make public.
@@ -156,4 +174,4 @@ When this file gets long, move old chat log entries to a HISTORY.md and leave on
 
 *One to three lines per chat.*
 
-- **Chat 1, 2026-12-27:** Setup. Wrote the guide files. Next is the interview.
+- **Chat 1, 2026-12-27 to 12-28:** Setup and the interview. Wrote the guide files, filled in most of GAME.md, and wrote MINECRAFT.md.
