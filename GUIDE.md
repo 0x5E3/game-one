@@ -8,12 +8,15 @@ Every new chat reads this file first and updates it last. It is the project's me
 
 *Rewrite this section at the end of every chat. Keep it under 15 lines.*
 
-- **Last updated:** 2026-12-28, end of chat 1
-- **What exists:** the guide files, and most of the game's design in GAME.md. No game code yet.
-- **Now:** the Designer is building the first floor in Minecraft Java, following MINECRAFT.md.
-- **Next:** read `floor1.nbt` from the Producer's folder, turn it into a map, and build the first playable version on it.
-- **Ask the Designer first:** is starting with the view from above OK? Claude suggested it (with 3D possible later) and the Designer hasn't answered yet.
-- **Repository:** `game-one`, on the Producer's GitHub account. Pushing from a chat works.
+- **Last updated:** 2026-12-28, chat 2
+- **What exists:** a first playable room in `index.html` and `game.js`, traced from a screenshot of the Designer's Minecraft build. One monster, hiding, sound, dark with a small light.
+- **Now:** the Designer plays it and says what's fun and what isn't.
+- **Ask the Designer first:** what do the white floor and the holes do? For now white does nothing and holes can't be crossed.
+- **Claude's guesses, not agreed yet:** the darkness, holes as obstacles, a doorway through the south wall (the lime start is outside it), hiding is perfectly safe if you stand still, a caught player starts over and loses nothing.
+- **Left out of the map:** cobwebs, vines and wall lights. The bell, chest, barrels, stairs and brown box only block the way.
+- **Honest worry:** it's one open room, not a maze yet.
+- **Tested:** in Chrome only, with simulated players. Walking straight at the exit wins about 1 time in 5, running straight never does. Nobody has listened to the sounds yet.
+- **Repository:** `game-one`, on the Producer's GitHub account. It is **public**. Pushing from a chat works.
 - **Known problems:** none
 
 ## Who does what
@@ -110,12 +113,14 @@ Questions, in a good order. Skip any that have already been answered.
 
 Question 9 becomes the **first playable version**: the smallest thing that is already a bit fun. Plain rectangles are fine as art. Build it before planning anything further.
 
-### The first playable version (Claude's suggestion, not agreed yet)
+### After the first playable version
 
-One floor, one monster, the start, the way out, and shadows to hide in. Drawn from above with plain shapes. Walking is quiet and running is loud. Getting caught means a respawn. Sound matters in this game, because hearing the monster is the player's warning, so include it early. Stairs and more floors come after the sneaking is fun.
+Stairs and more floors come after the sneaking is fun. Sound matters in this game, because hearing the monster is the player's warning.
 
 ### Reading a Minecraft level
 
+- **From an iPad screenshot (worked in chat 2):** fit a perspective grid to flat floor blocks, draw it over the picture, then read it square by square. Raised blocks look shifted away from the middle, so read their base.
+- **From an iPad world:** `.mcworld` is a zip holding a LevelDB database. Not tried yet.
 - Java structure files are gzipped NBT: `size`, `palette` and `blocks` (each with `state` and `pos`). Python's `nbtlib` reads them. Tested on a made-up maze, not yet on a file from the real game.
 - The bottom layer is the floor and holds the wool markers. The layer above it shows the walls. Check both against the Designer's build before using the map.
 - Keep the map as text in the game's code, one character per square, so the Designer can edit it by hand.
@@ -154,6 +159,8 @@ When this file gets long, move old chat log entries to a HISTORY.md and leave on
 
 - **GitHub holds the real copy.** Claude gets the code from there at the start of a chat and saves back to it.
 - **The Producer's folder is the play copy**, for opening the game and for experiments.
+- **If reading a file there says "Resource deadlock avoided"**, iCloud has moved it off the computer. Stage it with the file tools, which downloads it.
+- **The debug keys** are P (pause), period (one step while paused), V (see everything) and I (print the state to the console).
 - **Don't run git inside that folder.** It syncs with iCloud, which can swap files out for placeholders, and that can damage a git repository.
 - **Every commit is a version that runs.** The message says what changed for the player: "Player can double jump", not "update code".
 - The Designer helps write the commit messages. It's a good way to see the game's history as a story.
@@ -162,7 +169,10 @@ When this file gets long, move old chat log entries to a HISTORY.md and leave on
 
 *Newest first: the date, what was decided, who decided it, and why. Don't undo one of these without asking.*
 
-- **2026-12-28, Designer and Producer:** Levels get built in Minecraft and turned into maps. Java Edition, since it saves files we can read and is already installed.
+- **2026-12-28, Designer:** Seen from above is OK for now.
+- **2026-12-28, Claude (Producer can change it):** Plain JavaScript in a web page, no engine, since the game is 2D for now.
+- **2026-12-28, Claude (Producer can change it):** The Producer has a Mac mini that could be a GitHub runner. Not connected, for two reasons: nothing needs building yet, and GitHub advises against self-hosted runners on public repositories, because strangers' pull requests could run code on the machine. Make the repository private first if we ever need it.
+- **2026-12-28, Designer and Producer:** Levels get built in Minecraft and turned into maps. Java Edition was the plan, but it is not installed yet, so the first room was built on an iPad.
 - **2026-12-27, Designer:** A hide and seek game with monsters, in a realistic maze. The rules are in GAME.md.
 - **2026-12-27, Producer:** He does the typing in the chat.
 - **2026-12-27, Claude (Producer can change it):** The repository stays on the Producer's account, where pushing works. The Designer can get an account and be added as a collaborator. Moving it later is possible.
@@ -175,3 +185,4 @@ When this file gets long, move old chat log entries to a HISTORY.md and leave on
 *One to three lines per chat.*
 
 - **Chat 1, 2026-12-27 to 12-28:** Setup and the interview. Wrote the guide files, filled in most of GAME.md, and wrote MINECRAFT.md.
+- **Chat 2, 2026-12-28:** Traced the Designer's iPad build into a map and made the first playable room.

@@ -27,7 +27,7 @@ When a monster gets you, you die and have to respawn.
 
 **Your chance to get away:** you can hear a monster coming, so you have time to hide in the shadowed parts.
 
-*Still to decide: where do you respawn, and do you lose anything? Can a monster smell you in the shadows?*
+*Still to decide: where do you respawn, and do you lose anything? Can a monster smell you in the shadows? What do the white floor and the holes do?*
 
 ## How you win
 
@@ -45,6 +45,8 @@ Kind of like the movie *A Quiet Place*. (The feeling of it. The monsters and the
 
 A maze, but a realistic one, like a sewer or an abandoned building.
 
+We look at it from above, for now.
+
 ## How it should feel
 
 - Winning feels great because you don't win very often.
@@ -54,7 +56,13 @@ A maze, but a realistic one, like a sewer or an abandoned building.
 
 The smallest thing that is already a bit fun. If it isn't on this list, it waits.
 
-- [ ] *not decided yet*
+*The Designer still has to say yes to this list or change it.*
+
+- [x] One room, from the Designer's Minecraft build
+- [x] One monster that hears, smells and sees running
+- [x] Black corners to hide in
+- [x] You can hear the monster before you see it
+- [x] Get caught: start over. Reach the blue: win.
 
 ## Next up
 

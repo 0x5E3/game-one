@@ -2,6 +2,13 @@
 
 We design levels in **Minecraft Java Edition**, save them as a file, and turn that file into a map for our game.
 
+**On an iPad?** You have two ways:
+
+1. **A picture.** Fly straight up over the middle, look straight down, and take a screenshot with the whole floor in it. Claude can trace a room this size, which is how the first one was made. Tall blocks hide what's behind them, so keep walls low.
+2. **The whole world.** Tap Play, then the pencil next to the world, scroll to the bottom and tap Export World. Save the `.mcworld` file into the game folder. We haven't tried reading one yet. The structure block below can't save a file on an iPad.
+
+The rest of this page is for Java Edition on a computer. The wool colors are the same everywhere.
+
 ## 1. Build it
 
 Use a creative world with cheats on. A superflat world is easiest.
